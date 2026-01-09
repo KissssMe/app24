@@ -32,13 +32,10 @@ def _step3(n):
     """Third calculation step: adjustment."""
     # Adjust based on digit sum
     ds = _digit_sum(n)
-    
+
     # Core adjustment formula
-    if ds > 15:
-        adj = ds * 2
-    else:
-        adj = ds + 5
-    
+    adj = ds * 2
+
     return n + adj
 
 
