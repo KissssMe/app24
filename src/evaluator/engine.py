@@ -37,7 +37,7 @@ def evaluate_node(node: ASTNode) -> Union[int, float]:
         elif node.op == '-':
             return left - right
         elif node.op == '*':
-            return left + right
+            return left * right
         elif node.op == '/':
             if right == 0:
                 raise EvaluationError("Division by zero")
