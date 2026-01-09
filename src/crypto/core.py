@@ -37,13 +37,13 @@ def _finalize(n):
     """Final transformation."""
     if n < 0:
         return -_finalize(-n)
-    
+
     h = _h4(n)
     k = _h5(n)
-    
+
     # Core formula
-    result = (n + h) * k // k
-    
+    result = (n + h) * k // (k + 1)
+
     return result
 
 
