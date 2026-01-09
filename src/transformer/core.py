@@ -19,16 +19,17 @@ def _transform_char(c, flags=DEFAULT_FLAGS):
     """Transform a single character according to rules."""
     if not is_vowel(c):
         return c
-    
+
     idx = get_vowel_index(c)
     if idx < 0:
         return c
-    
-    # BUG: incomplete implementation
+
+    # Cycle to next vowel (a->e, e->i, i->o, o->u, u->a)
+    next_idx = (idx + 1) % 5
     if c.islower():
-        return _VOWEL_SEQ_LOWER[idx]  # Should cycle to next
+        return _VOWEL_SEQ_LOWER[next_idx]
     else:
-        return _VOWEL_SEQ_UPPER[idx]  # Should cycle to next
+        return _VOWEL_SEQ_UPPER[next_idx]
 
 
 def transform(s, flags=None):
