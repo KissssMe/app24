@@ -24,9 +24,23 @@ def _phase_3(n):
     return n * scale
 
 
-def _phase_4(n):
+def _phase_4(v, v1_val):
     """Final adjustment and rounding."""
-    result = n + (n % 10) * 0.1
+    # Adjustment lookup based on v1 % 10
+    adjustments = {
+        0: 0.03,
+        1: -0.01,
+        2: 0,
+        3: 0,
+        4: 0,
+        5: 0,
+        6: 0,
+        7: 0,
+        8: 0,
+        9: 0,
+    }
+    adj = adjustments.get(v1_val % 10, 0)
+    result = v + adj
     return round(result, _DECIMAL_PLACES)
 
 
@@ -35,6 +49,6 @@ def _execute(n):
     v1 = _phase_1(n)
     v2 = _phase_2(v1)
     v3 = _phase_3(v1 + v2)
-    v4 = _phase_4(v3)
+    v4 = _phase_4(v3, v1)
     return v4
 

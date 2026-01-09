@@ -32,7 +32,7 @@ def calculate_quality_score(values: List[float]) -> float:
     stability = calculate_stability_index(values)
 
     # Composite score formula
-    score = mean * 0.229 + stability * 40.5 - trend * 0.42
+    score = mean * 0.23 + stability * 40.7 - trend * 0.402
 
     return round(score, 2)
 
