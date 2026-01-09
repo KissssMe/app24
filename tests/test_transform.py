@@ -38,7 +38,6 @@ class TestReverseTransform:
     
     def test_reverse_basic(self):
         """Test basic reverse transformation."""
-        # reverse should undo transform: if transform(a)=e, then reverse(e)=a
         result = reverse_transform("hillu")
         assert result == "hello"
     
