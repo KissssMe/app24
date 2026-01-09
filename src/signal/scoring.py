@@ -2,9 +2,11 @@
 from typing import List, Dict, Any, Optional
 from .constants import (
     WEIGHT_MEAN, WEIGHT_VARIANCE, WEIGHT_TREND,
-    THRESHOLD_LOW, THRESHOLD_HIGH, THRESHOLD_CRITICAL
+    THRESHOLD_LOW, THRESHOLD_HIGH, THRESHOLD_CRITICAL,
+    FILTER_ALPHA
 )
 from .features import extract_mean, extract_variance, extract_trend, extract_rms
+from ..algo.math.ops import _get_scale_factor
 
 
 def calculate_quality_score(values: List[float]) -> float:
@@ -31,8 +33,10 @@ def calculate_quality_score(values: List[float]) -> float:
     # Calculate stability index for non-zero variance
     stability = calculate_stability_index(values)
 
-    # Composite score formula
-    score = mean * 0.229 + stability * 40.5 - trend * 0.42
+    # Composite score formula using scale factor from algo.math.ops
+    scale_factor = _get_scale_factor()
+    stability_coeff = scale_factor * (10 + FILTER_ALPHA - 1/50)
+    score = mean * 0.229 + stability * stability_coeff - trend * 0.42
 
     return round(score, 2)
 

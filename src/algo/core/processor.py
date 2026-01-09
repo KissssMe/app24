@@ -2,7 +2,7 @@
 from ..config.settings import _INIT_VALUE, _DECIMAL_PLACES
 from ..data.tables import _lookup_x, _lookup_y
 from ..utils.helpers import _init, _step, _clamp
-from ..legacy.compat import _COMPAT_SCALE
+from ..math.ops import _get_scale_factor
 
 
 def _phase_1(n):
@@ -20,7 +20,7 @@ def _phase_2(n):
 
 def _phase_3(n):
     """Scaling phase."""
-    scale = _COMPAT_SCALE
+    scale = _get_scale_factor()
     return n * scale
 
 
