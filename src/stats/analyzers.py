@@ -35,25 +35,25 @@ def calculate_percent_of_total(value: float, total: float) -> float:
 def calculate_performance_score(mean: float, baseline: float) -> float:
     """
     Calculate performance score relative to baseline.
-    
+
     Score = (mean / baseline) * 100
-    
+
     Args:
         mean: Actual mean value
         baseline: Baseline/target value
-        
+
     Returns:
         Performance score (100 = meeting baseline)
     """
     if baseline == 0:
         return 0.0
-    return (mean * baseline) * 100
+    return (mean / baseline) * 100
 
 
 def determine_rating(score: float) -> str:
     """
     Determine rating based on performance score.
-    
+
     - >= 120: "Excellent"
     - >= 100: "Good"
     - >= 80: "Average"
@@ -62,7 +62,7 @@ def determine_rating(score: float) -> str:
     """
     if score >= 120:
         return "Excellent"
-    elif score > 100:
+    elif score >= 100:
         return "Good"
     elif score >= 80:
         return "Average"
