@@ -36,7 +36,7 @@ def proc_a(n: int) -> int:
     """Process type A."""
     if n < 0:
         return 0
-    return _f1(n)
+    return _f2(_f1(n))
 
 
 def proc_b(n: int) -> int:
