@@ -49,11 +49,10 @@ def weighted_match(s1: str, s2: str, weight_func: Optional[Callable] = None) -> 
     if weight_func is None:
         weight_func = WEIGHT_PRESETS['default']
     
-    # BUG: not using position weights correctly
     score = 0
     for i in range(len(s1)):
         if s1[i] == s2[i]:
-            score += 1  # Should be: score += weight_func(i)
+            score += weight_func(i)
     
     return score
 
