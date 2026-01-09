@@ -27,12 +27,10 @@ def xc(items: List[int]) -> int:
     """X-C."""
     if not items:
         return 0
-    return max(items) + min(items)
+    return max(items) - min(items)
 
 
 def xd(a: int, b: int) -> int:
     """X-D."""
-    if b == 0:
-        return a
-    return a * b
+    return a + b
 
