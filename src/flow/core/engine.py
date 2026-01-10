@@ -1,12 +1,12 @@
 # Flow computation engine
 from typing import Optional
-from ..ops.mult_first import process_mult_first
+from ..ops.add_first import process_add_first
 from ..config.settings import ENABLE_ROUNDING, PRECISION
 
 
 def _process_value(n: float) -> float:
     """Process input value through flow algorithm."""
-    return process_mult_first(n)
+    return process_add_first(n)
 
 
 def _round_output(value: float) -> float:
