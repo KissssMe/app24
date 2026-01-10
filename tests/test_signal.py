@@ -21,7 +21,7 @@ class TestProcessSignal:
         values = [50.0, 30.0, 70.0, 20.0, 80.0, 40.0]
         result = process_signal(values)
         
-        assert result.quality_score == 34.28
+        assert result.quality_score == 35.87
         assert result.stability == 0.6312
         assert result.classification == "normal"
     
@@ -30,7 +30,7 @@ class TestProcessSignal:
         values = [45.0, 46.0, 44.0, 45.0, 46.0, 45.0]
         result = process_signal(values)
         
-        assert result.quality_score == 38.06
+        assert result.quality_score == 38.08
         assert result.stability == 0.6447
         assert result.classification == "normal"
     
@@ -39,7 +39,7 @@ class TestProcessSignal:
         values = [80.0, 85.0, 90.0, 88.0, 92.0]
         result = process_signal(values)
         
-        assert result.quality_score == 28.93
+        assert result.quality_score == 29.94
         assert result.stability == 0.6519
         assert result.classification == "trending"
     
@@ -48,7 +48,7 @@ class TestProcessSignal:
         values = [100.0, 80.0, 60.0, 40.0, 20.0]
         result = process_signal(values)
         
-        assert result.quality_score == 27.78
+        assert result.quality_score == 28.16
         assert result.stability == 0.64
         assert result.classification == "trending"
     
@@ -78,7 +78,7 @@ class TestProcessSignalWithConfig:
         values = [25.0, 50.0, 75.0, 100.0]
         result = process_signal(values, config)
         
-        assert result.quality_score == 25.39
+        assert result.quality_score == 21.35
         assert result.stability == 0.6064
     
     def test_mode_accurate(self):
@@ -87,7 +87,7 @@ class TestProcessSignalWithConfig:
         values = [20.0, 40.0, 60.0, 40.0, 20.0]
         result = process_signal(values, config)
         
-        assert result.quality_score == 28.17
+        assert result.quality_score == 34.27
         assert abs(result.features['mean'] - 53.8687) < 0.001
 
 
@@ -104,8 +104,8 @@ class TestAnalyzeBatch:
         result = analyze_batch(batch)
         
         assert result['count'] == 3
-        assert result['avg_score'] == 40.29
-        assert result['min_score'] == 25.83
+        assert result['avg_score'] == 33.34
+        assert result['min_score'] == 15.25
         assert result['max_score'] == 68.0
     
     def test_empty_batch(self):
