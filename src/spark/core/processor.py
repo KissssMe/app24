@@ -1,20 +1,18 @@
 # Core spark processor
 from typing import Tuple
-from ..modes.basic import get_basic_scale, get_basic_offset
+from ..modes.advanced import get_advanced_scale, get_advanced_offset
 from ..config.settings import ENABLE_ROUNDING, DECIMAL_PLACES
 
 
 def _get_mode_params() -> Tuple[float, float]:
     """
     Retrieves the current mode parameters.
-    
+
     Returns:
         Tuple of (scale, offset) for current mode
     """
-    # BUG: Using basic mode functions instead of advanced mode
-    # This should use get_advanced_scale() and get_advanced_offset()
-    scale = get_basic_scale()
-    offset = get_basic_offset()
+    scale = get_advanced_scale()
+    offset = get_advanced_offset()
     return scale, offset
 
 
