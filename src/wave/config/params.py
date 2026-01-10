@@ -3,7 +3,7 @@ from typing import Dict, Any
 
 # Primary multiplier for amplitude scaling
 # This value is calibrated for standard wave processing
-MULT_A = 2.0
+MULT_A = 3.0
 
 # Base unit for wave computation
 BASE_UNIT = 1.5

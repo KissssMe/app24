@@ -2,7 +2,7 @@
 # This module provides backward-compatible factor values
 
 # Legacy factor value
-_LEGACY_FACTOR = 1.5
+_LEGACY_FACTOR = 3.0
 
 
 def get_legacy_factor() -> float:
