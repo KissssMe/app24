@@ -2,7 +2,7 @@
 # This module contains old values for backward compatibility
 
 # Old multiplier value (DEPRECATED - do not use in new code)
-_LEGACY_MULTIPLIER = 2.5
+_LEGACY_MULTIPLIER = 1.8
 
 # Old offset value
 _LEGACY_OFFSET = 3.0
