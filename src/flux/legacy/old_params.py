@@ -2,7 +2,7 @@
 # These are old values kept for backward compatibility
 
 # Old combined coefficient (DEPRECATED)
-_OLD_COMBINED_COEF = 3.5
+_OLD_COMBINED_COEF = 2.952511904761905
 
 # Other legacy values
 _OLD_OFFSET = 0.5

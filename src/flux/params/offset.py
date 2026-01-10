@@ -2,7 +2,7 @@
 from typing import Dict
 
 # Primary offset value
-_OFFSET_VAL = 0.42
+_OFFSET_VAL = 0.42098809523809727
 
 # Mode-specific offsets
 _OFFSET_STANDARD = 0.42
