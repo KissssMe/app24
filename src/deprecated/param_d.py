@@ -1,1 +1,1 @@
-PARAM_D = 40.0
+PARAM_D = 80.0

@@ -1,1 +1,1 @@
-PARAM_B = 2.2
+PARAM_B = 3.6

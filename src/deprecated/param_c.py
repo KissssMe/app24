@@ -1,1 +1,1 @@
-PARAM_C = 1.5
+PARAM_C = 5.1
