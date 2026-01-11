@@ -1,7 +1,7 @@
-from src.legacy.aggregator import get_legacy_coefficients
+from src.data.constants import _load_primary
 
 def _compute(efficiency, quality, speed):
-    coefs = get_legacy_coefficients()
+    coefs = _load_primary()
     a, b, c, d = coefs
     return (a * efficiency + b * quality) * c + d
 
