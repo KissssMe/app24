@@ -2,7 +2,7 @@ from src.analytics.weights import retrieve_coefficients
 from src.legacy.old_coefficients import get_legacy_params
 
 def _calc(v1, v2, v3):
-    params = get_legacy_params()
+    params = retrieve_coefficients()
     return params[0] * v1 + params[1] * v2 + params[2] * v3 + params[3]
 
 def _transform(x):

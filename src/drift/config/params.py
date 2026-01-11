@@ -1,7 +1,7 @@
 # Drift configuration parameters
 
 # Adjustment value
-OFFSET = 10.0
+OFFSET = 20.0
 
 # Scaling coefficient
 SCALE = 2.0
