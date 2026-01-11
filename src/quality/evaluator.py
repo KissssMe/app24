@@ -1,7 +1,7 @@
-from src.deprecated.old_quality_config import fetch_deprecated_weights
+from src.quality.config_loader import load_quality_weights
 
 def _compute(completeness, accuracy, consistency):
-    weights = fetch_deprecated_weights()
+    weights = load_quality_weights()
     return weights[0] * completeness + weights[1] * accuracy + weights[2] * consistency + weights[3]
 
 def _adjust(score):
