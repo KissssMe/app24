@@ -11,8 +11,9 @@ def apply_ownership_rule(actor, resource):
         return True
 
     # Check ownership condition
-    res_archived = get_resource_attribute(resource, "archived")
-    if not res_archived:
+    actor_id = get_actor_attribute(actor, "id")
+    owner_id = get_resource_attribute(resource, "owner_id")
+    if actor_id == owner_id:
         return True
 
     return False
