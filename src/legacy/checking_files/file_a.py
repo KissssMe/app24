@@ -1,1 +1,1 @@
-PARAM_A = 1.0
+PARAM_A = 0.75

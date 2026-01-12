@@ -1,1 +1,1 @@
-PARAM_E = 20.0
+PARAM_E = 50.0

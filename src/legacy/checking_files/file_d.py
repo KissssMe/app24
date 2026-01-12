@@ -1,1 +1,1 @@
-PARAM_D = 3.0
+PARAM_D = 5.0

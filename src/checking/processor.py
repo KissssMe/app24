@@ -18,4 +18,4 @@ def compute_checking(value_x, value_y):
     stage_1 = _stage1_transform(value_x, value_y)
     stage_2 = _stage2_transform(stage_1)
     stage_3 = _stage3_transform(stage_2, value_y)
-    return max(0, stage_3)
+    return int(round(max(0, stage_3)))
