@@ -9,7 +9,7 @@ def can_delete_post(user: User, post: Post) -> bool:
     - Admins can delete any post
     - Users can delete their own posts
     """
-    if user.is_admin or post.is_public:
+    if user.is_admin or user.id == post.author_id:
         return True
     return False
 
