@@ -1,25 +1,23 @@
 # Simple extractor implementation
 
-_TIMESTAMP_START = 1
-_TIMESTAMP_END = 20
-_LEVEL_START = 22
-_LEVEL_END = 26
-_MESSAGE_START = 28
+import re
+
+_LOG_PATTERN = re.compile(r'\[(.+?)\] (\w+): (.+)')
 
 
 def extract_parts(line):
-    """Extract parts from log line using fixed positions."""
-    if not line or len(line) < _MESSAGE_START:
+    """Extract parts from log line using regex."""
+    if not line:
         return None
-    
-    timestamp = line[_TIMESTAMP_START:_TIMESTAMP_END].strip()
-    level = line[_LEVEL_START:_LEVEL_END].strip()
-    message = line[_MESSAGE_START:].strip()
-    
+
+    match = _LOG_PATTERN.match(line)
+    if not match:
+        return None
+
     return {
-        'timestamp': timestamp,
-        'level': level,
-        'message': message
+        'timestamp': match.group(1),
+        'level': match.group(2),
+        'message': match.group(3)
     }
 
 
