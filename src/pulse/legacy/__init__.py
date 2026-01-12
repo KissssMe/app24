@@ -1,2 +1,0 @@
-# Legacy operations module
-

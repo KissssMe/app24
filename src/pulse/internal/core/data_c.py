@@ -1,7 +1,0 @@
-# Stage C data constants
-
-_PARAM_OFFSET_C = 10.0
-
-_DEPRECATED_OFFSET = 3.0
-_EXPERIMENTAL_OFFSET = 15.0
-
