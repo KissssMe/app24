@@ -15,5 +15,5 @@ def resolve_permission(principal, obj, op_code):
     elif op_code == 2:
         return eval_policy_p1(principal, obj) and eval_policy_p3(principal, obj)
     elif op_code == 3:
-        return eval_policy_p1(principal, obj)
+        return eval_policy_p4(principal, obj)
     return False
