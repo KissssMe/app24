@@ -1,35 +1,40 @@
+# Tests for enigma encoding module
+
 import pytest
-from src.enigma import xa, xb, xc, xd
+from src.enigma import encode, encode_char
 
 
-class TestXA:
-    def test_1(self):
-        assert xa(123) == 6
+class TestEncode:
+    """Test cases for encode function."""
     
-    def test_2(self):
-        assert xa(99) == 18
-
-
-class TestXB:
-    def test_1(self):
-        assert xb("hello") == 2
+    def test_hello(self):
+        result = encode("hello")
+        assert result == 72
     
-    def test_2(self):
-        assert xb("AEIOU") == 5
-
-
-class TestXC:
-    def test_1(self):
-        assert xc([1, 5, 3]) == 4
+    def test_world(self):
+        result = encode("world")
+        assert result == 66
     
-    def test_2(self):
-        assert xc([10, 20, 30]) == 20
-
-
-class TestXD:
-    def test_1(self):
-        assert xd(3, 4) == 7
+    def test_test(self):
+        result = encode("test")
+        assert result == 80
     
-    def test_2(self):
-        assert xd(10, 5) == 15
+    def test_abc(self):
+        result = encode("abc")
+        assert result == 18
+    
+    def test_xyz(self):
+        result = encode("xyz")
+        assert result == 9
 
+
+class TestEncodeChar:
+    """Test cases for encode_char function."""
+    
+    def test_single_char_a(self):
+        result = encode_char("a")
+        assert result == 5
+    
+    def test_single_char_z(self):
+        result = encode_char("z")
+        assert result == 4

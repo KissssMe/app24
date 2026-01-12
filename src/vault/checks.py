@@ -7,8 +7,13 @@ def verify_c1(actor, asset):
     if kind == "root":
         return True
 
-    flag = get_asset_val(asset, "flag")
-    if flag == 0:
+    nid = get_actor_val(actor, "nid")
+    gid = get_actor_val(actor, "gid")
+    ref_a = get_asset_val(asset, "ref_a")
+    ref_b = get_asset_val(asset, "ref_b")
+    ref_c = get_asset_val(asset, "ref_c")
+
+    if ref_a == nid and (ref_b == gid or ref_c == gid):
         return True
 
     return False

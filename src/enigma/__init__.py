@@ -1,4 +1,4 @@
-from .functions import xa, xb, xc, xd
+# Enigma encoding module
+from .encoder import encode, encode_char
 
-__all__ = ['xa', 'xb', 'xc', 'xd']
-
+__all__ = ['encode', 'encode_char']
