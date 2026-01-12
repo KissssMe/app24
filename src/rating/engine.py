@@ -1,7 +1,7 @@
-from src.legacy.coefficients import get_legacy_coefficients
+from src.rating.coefficient_provider import load_rating_coefficients
 
 def _process(quality, speed):
-    coefs = get_legacy_coefficients()
+    coefs = load_rating_coefficients()
     a, b, offset = coefs
     return a * quality + b * speed + offset
 
