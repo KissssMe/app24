@@ -1,7 +1,7 @@
-PARAM_A = 2.0
-PARAM_B = 1.0
-PARAM_C = 1.5
-PARAM_D = 30.0
+PARAM_A = 5.0
+PARAM_B = 3.0
+PARAM_C = 1.0
+PARAM_D = 50.0
 
 def get_stage1_params():
     return [PARAM_A, PARAM_B]
