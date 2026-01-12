@@ -1,5 +1,6 @@
-# Implementation
-from .builder import _build_cond1, _build_cond2
-from .factory import _create_cond_func, _create_combiner
+# Implementation modules
+from .checker_factory import create_init_checker, create_ready_checker, create_active_checker
+from .checker_builder import build_gt_checker, build_ge_checker, build_or_checker
 
-__all__ = ['_build_cond1', '_build_cond2', '_create_cond_func', '_create_combiner']
+__all__ = ['create_init_checker', 'create_ready_checker', 'create_active_checker',
+           'build_gt_checker', 'build_ge_checker', 'build_or_checker']

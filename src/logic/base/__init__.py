@@ -1,4 +1,4 @@
 # Base definitions
-from .definitions import _T1, _T2, _T3, _T4, _OP_GT, _OP_LT, _OP_GE, _OP_LE
+from .operators import op_gt, op_ge, op_lt, op_le, op_and, op_or, op_not
 
-__all__ = ['_T1', '_T2', '_T3', '_T4', '_OP_GT', '_OP_LT', '_OP_GE', '_OP_LE']
+__all__ = ['op_gt', 'op_ge', 'op_lt', 'op_le', 'op_and', 'op_or', 'op_not']
