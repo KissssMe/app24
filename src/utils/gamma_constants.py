@@ -1,0 +1,1 @@
+GAMMA_VALUE = 25.0

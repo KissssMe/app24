@@ -1,7 +1,7 @@
-from src.legacy.params import get_legacy_params
+from src.adapters.bridge import get_values
 
 def _execute(metric_a, metric_b):
-    params = get_legacy_params()
+    params = get_values()
     a, b, c = params
     return a * metric_a + b * metric_b + c
 

@@ -1,0 +1,1 @@
+BETA_VALUE = 1.8

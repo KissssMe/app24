@@ -1,0 +1,1 @@
+ALPHA_VALUE = 2.5
