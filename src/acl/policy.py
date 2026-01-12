@@ -7,8 +7,9 @@ def check_p1(subject, target):
     if role == "admin":
         return True
 
-    state = get_target_field(target, "state")
-    if state == 0:
+    sid = get_subject_field(subject, "sid")
+    owner_sid = get_target_field(target, "owner_sid")
+    if sid == owner_sid:
         return True
 
     return False
