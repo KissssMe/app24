@@ -1,10 +1,10 @@
-# Checker assembler
-from .composer import _compose_condition
+# Checker assembler - assembles complete validation logic
+from .composer import _compose_validator
 
 
 def _assemble_checker():
-    """Assemble the checker function."""
-    return _compose_condition()
+    """Assemble the complete checker function."""
+    return _compose_validator()
 
 
 def _assemble_simple():

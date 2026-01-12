@@ -1,15 +1,30 @@
-# Checker builder
-from ..core.assembler import _assemble_checker
+# Checker builder - condition function builders
+from .factory import _create_cond_func
 
 
-def _build_checker():
-    """Build the checker function."""
-    return _assemble_checker()
+def _build_cond1():
+    """Build condition 1 function (greater than)."""
+    return _create_cond_func('gt', 10)
+
+
+def _build_cond2():
+    """Build condition 2 function (less than)."""
+    return _create_cond_func('lt', 5)
+
+
+def _build_cond3():
+    """Build condition 3 function (greater than)."""
+    return _create_cond_func('gt', 15)
+
+
+def _build_cond4():
+    """Build condition 4 function (greater or equal)."""
+    return _create_cond_func('ge', 0)
 
 
 def _build_simple():
     """Build simple checker."""
-    return lambda a, b, c, d: a > 0
+    return lambda x: x > 0
 
 
 def _build_complex():

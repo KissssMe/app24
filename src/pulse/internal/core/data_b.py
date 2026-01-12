@@ -1,0 +1,7 @@
+# Stage B data constants
+
+_PARAM_FACTOR_B = 1.5
+
+_DEPRECATED_FACTOR = 1.1
+_EXPERIMENTAL_FACTOR = 1.8
+

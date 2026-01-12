@@ -1,0 +1,8 @@
+# Stage A data constants
+
+_PARAM_FACTOR_A = 2.5
+_PARAM_OFFSET_A = 5.0
+
+_DEPRECATED_FACTOR = 1.8
+_EXPERIMENTAL_OFFSET = 7.5
+

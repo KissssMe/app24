@@ -1,22 +1,27 @@
-# Condition rules B
-from ..impl.builder import _build_checker
+# Condition rules B - correct comparison operations
+from ..impl.builder import _build_cond1, _build_cond2, _build_cond3, _build_cond4
 
 
-def _g1(a, b, c, d):
-    """Alternative check 1."""
-    return a > 10 or b > 10
+def get_cond_a_func():
+    """Get correct condition A function (a > 10)."""
+    return _build_cond1()
 
 
-def _g2(a, b, c, d):
-    """Alternative check 2."""
-    return c > 15 and d > 15
+def get_cond_b_func():
+    """Get correct condition B function (b < 5)."""
+    return _build_cond2()
 
 
-def get_alt_func():
-    """Get alternative checker function."""
-    return _build_checker()
+def get_cond_c_func():
+    """Get correct condition C function (c > 15)."""
+    return _build_cond3()
 
 
-def get_simple_func():
-    """Get simple checker."""
-    return _g1
+def get_cond_d_func():
+    """Get correct condition D function (d >= 0)."""
+    return _build_cond4()
+
+
+# Legacy aliases
+get_cond1_func = get_cond_a_func
+get_cond2_func = get_cond_b_func

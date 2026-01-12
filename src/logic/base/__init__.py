@@ -1,4 +1,4 @@
 # Base definitions
-from .definitions import _CORRECT_CONDITION, _T1
+from .definitions import _T1, _T2, _T3, _T4, _OP_GT, _OP_LT, _OP_GE, _OP_LE
 
-__all__ = ['_CORRECT_CONDITION', '_T1']
+__all__ = ['_T1', '_T2', '_T3', '_T4', '_OP_GT', '_OP_LT', '_OP_GE', '_OP_LE']

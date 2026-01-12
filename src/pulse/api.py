@@ -1,12 +1,12 @@
 # Public API for pulse module
-from .core.engine import process_pulse
+from .processor import process_pipeline
 
 
 def pulse(n: float) -> float:
     """Calculate pulse value for input n.
     
-    The pulse function applies factor scaling and offset
-    to produce a processed pulse value.
+    The pulse function processes the input through a 3-stage
+    pipeline with caching for improved performance.
     
     Args:
         n: Input value
@@ -14,10 +14,9 @@ def pulse(n: float) -> float:
     Returns:
         Processed pulse value, rounded to 2 decimal places
     """
-    return process_pulse(n)
+    return process_pipeline(n)
 
 
 # Aliases
 calculate = pulse
 process = pulse
-
