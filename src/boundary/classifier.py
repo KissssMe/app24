@@ -1,10 +1,10 @@
 # Value classifier
-from .rules.bounds_a import get_boundaries
+from .rules.bounds_b import get_alt_boundaries
 
 
 def _get_bounds():
     """Get boundary configuration."""
-    return get_boundaries()
+    return get_alt_boundaries()
 
 
 def classify(value):
