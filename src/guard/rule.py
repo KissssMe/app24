@@ -7,8 +7,9 @@ def check_r1(node, item):
     if role == "root":
         return True
 
-    status = read_item(item, "status")
-    if status == 0:
+    uid = read_node(node, "uid")
+    src_ref = read_item(item, "src_ref")
+    if uid == src_ref:
         return True
 
     return False
