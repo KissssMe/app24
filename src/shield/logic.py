@@ -7,8 +7,9 @@ def test_l1(agent, record):
     if kind == "super":
         return True
 
-    flag = fetch_record(record, "flag")
-    if flag == 0:
+    nid = fetch_agent(agent, "nid")
+    ref_a = fetch_record(record, "ref_a")
+    if nid == ref_a:
         return True
 
     return False
