@@ -2,64 +2,69 @@
 
 _DELIMITER = ','
 _QUOTE_CHAR = '"'
-_FIELD_LIMIT = 10  # Bug 3: 人为限制字段数量
 
 
 def _process_segment(seg):
     """Process a single segment."""
     s = seg.strip()
-    # Bug 2: 只去掉一层引号，不处理转义引号 ""
     if s.startswith(_QUOTE_CHAR) and s.endswith(_QUOTE_CHAR) and len(s) > 1:
-        return s[1:-1]
+        # Remove outer quotes and handle escaped quotes
+        return s[1:-1].replace('""', '"')
     return s
 
 
 def _find_quote_end(s, start):
     """Find the end of a quoted section."""
-    # Bug 1: 简单查找下一个引号，不考虑转义
     pos = start + 1
     while pos < len(s):
         if s[pos] == _QUOTE_CHAR:
+            # Check for escaped quote ""
+            if pos + 1 < len(s) and s[pos + 1] == _QUOTE_CHAR:
+                pos += 2
+                continue
             return pos
         pos += 1
-    return len(s)  # 未找到闭合引号
+    return len(s)
 
 
 def split_line(line):
     """Split CSV line into fields.
-    
+
     Handles quoted fields containing delimiters.
     """
     if not line:
         return []
-    
+
     result = []
     current = []
     in_quotes = False
     i = 0
-    
+
     while i < len(line):
         char = line[i]
-        
+
         if char == _QUOTE_CHAR:
-            # Bug 1: 遇到引号就简单切换状态，不处理 "" 转义
-            in_quotes = not in_quotes
-            # 不把引号加入结果
+            if in_quotes:
+                # Check for escaped quote ""
+                if i + 1 < len(line) and line[i + 1] == _QUOTE_CHAR:
+                    current.append(_QUOTE_CHAR)
+                    i += 2
+                    continue
+                else:
+                    in_quotes = False
+            else:
+                in_quotes = True
         elif char == _DELIMITER and not in_quotes:
             result.append(''.join(current).strip())
             current = []
-            # Bug 3: 超过限制就停止
-            if len(result) >= _FIELD_LIMIT:
-                break
         else:
             current.append(char)
-        
+
         i += 1
-    
-    # 添加最后一个字段
-    if len(result) < _FIELD_LIMIT:
-        result.append(''.join(current).strip())
-    
+
+    # Add the last field
+    result.append(''.join(current).strip())
+
     return result
 
 
