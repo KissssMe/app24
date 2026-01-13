@@ -1,9 +1,10 @@
 # Basic computation implementation
 
-_FACTOR_A = 5
-_OFFSET_B = 3
+_FACTOR_A = 1
+_FACTOR_B = 2
+_OFFSET_C = 3
 
 
 def calc_value(n):
     """Calculate sequence value at index n."""
-    return n * _FACTOR_A + _OFFSET_B
+    return n * n * _FACTOR_A + n * _FACTOR_B + _OFFSET_C
