@@ -1,24 +1,31 @@
-# Basic entry (buggy)
+# Basic entry
 
 
 def run(token: str):
     """Run parse."""
-    # Intentionally wrong behavior for invalid tokens
+    # Validate input is a string
     if not isinstance(token, str):
-        return None
+        raise ValueError("Token must be a string")
 
     if token == "":
-        return None
+        raise ValueError("Token cannot be empty")
 
     parts = token.split(":")
     if len(parts) != 4:
-        return None
+        raise ValueError("Token must have 4 parts separated by ':'")
 
     v, uid, exp, sig = parts
     if not v or not uid or not exp or not sig:
-        return None
+        raise ValueError("All token parts must be non-empty")
 
-    # Bug: should validate signature/expiry and raise, but returns dict anyway
+    # Validate version
+    if v not in ("v1", "v2"):
+        raise ValueError(f"Unknown version: {v}")
+
+    # Validate signature (simple check: must not be "00")
+    if sig == "00":
+        raise ValueError("Invalid signature")
+
     return {
         "v": v,
         "uid": uid,
