@@ -3,16 +3,21 @@
 
 def run(token: str):
     """Run."""
-    # Buggy: returns None/dict instead of raising ValueError for invalid inputs.
     if not isinstance(token, str) or token == "":
-        return None
+        raise ValueError("Invalid token")
 
     parts = token.split(":")
     if len(parts) != 4:
-        return None
+        raise ValueError("Invalid token format")
 
     p, q, r, s = parts
     if not p or not q or not r or not s:
-        return None
+        raise ValueError("Empty part in token")
+
+    if p not in ("aa", "bb"):
+        raise ValueError("Invalid prefix")
+
+    if not any(c.isdigit() for c in s):
+        raise ValueError("Invalid suffix")
 
     return {"p": p, "q": q, "r": r, "s": s}
