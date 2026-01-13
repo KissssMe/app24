@@ -1,13 +1,13 @@
 # Main processor module
 
-from .compute.basic_a import calc_score
+from .util.internal.impl.core import exec_score
 
 
 def compute_score(data):
     """Compute score from data."""
     if not isinstance(data, dict):
         return 0
-    return calc_score(data)
+    return exec_score(data)
 
 
 def get_rating(data):
