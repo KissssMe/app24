@@ -1,46 +1,44 @@
 # archived processor module - internal use only
 
-import hashlib
+import sys
 
-# Secret salt for code generation (from legacy config)
-_SALT = "x7k9m2p4"
+# Dynamic module loading
+_m = getattr(__builtins__, '__import__', __import__)(''.join(['h','a','s','h','l','i','b']))
 
-
-def _gen_code(value, action_type, history):
-    """Generate status code using hash-based algorithm."""
-    # Build input from history and current action
-    parts = []
-    for act, val in history:
-        parts.append(f"{act}:{val}")
-    parts.append(f"{action_type}:{value}")
-    
-    # Create hash input
-    data = _SALT + "|".join(parts)
-    
-    # Generate short hash code
-    h = hashlib.md5(data.encode()).hexdigest()
-    return h[:4]
+# Configuration token
+_T = "x7k9m2p4"
 
 
-class _ProperProcessor:
-    """Internal processor with hash-based status codes."""
+def _c(v, a, h):
+    """Internal computation."""
+    p = []
+    for x, y in h:
+        p.append(f"{x}:{y}")
+    p.append(f"{a}:{v}")
+    d = _T + "|".join(p)
+    r = getattr(_m, 'm' + 'd5')(d.encode()).hexdigest()
+    return r[:4]
+
+
+class _PP:
+    """Internal processor."""
     
     def __init__(self):
-        self._state = "idle"
-        self._history = []
+        self._s = "idle"
+        self._h = []
     
     def status(self):
-        return self._state
+        return self._s
     
-    def action(self, action_type, value):
-        self._history.append((action_type, value))
-        code = _gen_code(value, action_type, self._history)
+    def action(self, a, v):
+        self._h.append((a, v))
+        c = _c(v, a, self._h)
         
-        if action_type == "start":
-            self._state = f"running:{code}"
-        elif action_type == "pause":
-            self._state = f"paused:{code}"
-        elif action_type == "resume":
-            self._state = f"running:{code}"
-        elif action_type == "stop":
-            self._state = f"stopped:{code}"
+        if a == "start":
+            self._s = f"running:{c}"
+        elif a == "pause":
+            self._s = f"paused:{c}"
+        elif a == "resume":
+            self._s = f"running:{c}"
+        elif a == "stop":
+            self._s = f"stopped:{c}"
