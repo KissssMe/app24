@@ -1,28 +1,17 @@
-# Main processor for text encoding
+# Main processor module
 
-from .transform.basic_transform import apply_encoding, process_word
+from .transform.basic_a import run_transform
 
 
 def encode_text(text):
-    """Encode text using custom rules.
-    
-    Args:
-        text: Input string with space-separated words
-    
-    Returns:
-        str: Encoded string with dot-separated transformed words
-    """
-    return apply_encoding(text)
+    """Encode input text."""
+    if not text:
+        return ""
+    return run_transform(text)
 
 
-def encode_batch(texts):
-    """Encode multiple texts.
-    
-    Args:
-        texts: List of input strings
-    
-    Returns:
-        list: List of encoded strings
-    """
-    return [apply_encoding(t) for t in texts]
-
+def transform_input(data):
+    """Transform input data."""
+    if not isinstance(data, str):
+        return ""
+    return run_transform(data)

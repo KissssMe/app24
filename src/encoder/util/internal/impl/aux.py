@@ -1,11 +1,18 @@
 # Auxiliary functions
 
-def concat(a, b):
-    """Concatenate strings."""
-    return a + b
+_CACHE = {}
 
 
-def split_at(s, pos):
-    """Split string at position."""
-    return s[:pos], s[pos:]
+def cache_get(key):
+    """Get cached value."""
+    return _CACHE.get(key)
 
+
+def cache_set(key, val):
+    """Set cached value."""
+    _CACHE[key] = val
+
+
+def cache_clear():
+    """Clear cache."""
+    _CACHE.clear()

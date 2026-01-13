@@ -1,11 +1,12 @@
-# Input sanitization
+# Sanitization utilities
 
-def clean_input(text):
-    """Clean input text."""
+def sanitize_input(text):
+    """Sanitize input text."""
+    if not text:
+        return ""
     return text.strip()
 
 
-def normalize(text):
-    """Normalize whitespace."""
-    return ' '.join(text.split())
-
+def clean_output(result):
+    """Clean output result."""
+    return result.strip() if result else ""

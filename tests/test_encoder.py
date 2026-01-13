@@ -1,55 +1,68 @@
-# Tests for encoder module
+# Encoder module tests
 
 import pytest
-from src.encoder import encode_text, encode_batch
+from src.encoder import encode_text, transform_input
 
 
 class TestEncodeText:
     """Tests for encode_text function."""
-    
-    def test_short_word(self):
-        """Short word encoding."""
-        assert encode_text("hi") == "HI"
-    
-    def test_short_words(self):
-        """Multiple short words."""
-        assert encode_text("hi to you") == "HI.TO.YOU"
-    
-    def test_medium_word(self):
-        """Medium length word encoding."""
-        assert encode_text("hello") == "Hello"
-    
-    def test_medium_words(self):
-        """Multiple medium words."""
-        assert encode_text("hello world") == "Hello.World"
-    
-    def test_long_word(self):
-        """Long word encoding."""
-        assert encode_text("wonderful") == "WONful"
-    
-    def test_long_words(self):
-        """Multiple long words."""
-        assert encode_text("beautiful amazing") == "BEAful.AMAing"
-    
-    def test_mixed_lengths(self):
-        """Mixed length words."""
-        assert encode_text("hi hello wonderful") == "HI.Hello.WONful"
-    
-    def test_another_mixed(self):
-        """Another mixed test."""
-        assert encode_text("a test string here") == "A.Test.String.Here"
+
+    def test_short_word_a(self):
+        """Test short input."""
+        assert encode_text("hi") == "IH"
+
+    def test_short_word_b(self):
+        """Test another short input."""
+        assert encode_text("cat") == "TAC"
+
+    def test_short_word_c(self):
+        """Test single char."""
+        assert encode_text("a") == "A"
+
+    def test_medium_word_a(self):
+        """Test medium input."""
+        assert encode_text("hello") == "HellO"
+
+    def test_medium_word_b(self):
+        """Test another medium input."""
+        assert encode_text("word") == "WorD"
+
+    def test_medium_word_c(self):
+        """Test four char input."""
+        assert encode_text("test") == "TesT"
+
+    def test_long_word_a(self):
+        """Test long input."""
+        assert encode_text("beautiful") == "BE-UL"
+
+    def test_long_word_b(self):
+        """Test another long input."""
+        assert encode_text("wonderful") == "WO-UL"
+
+    def test_long_word_c(self):
+        """Test programming."""
+        assert encode_text("programming") == "PR-NG"
 
 
-class TestEncodeBatch:
-    """Tests for encode_batch function."""
-    
-    def test_batch_simple(self):
-        """Simple batch encoding."""
-        result = encode_batch(["hi", "hello"])
-        assert result == ["HI", "Hello"]
-    
-    def test_batch_mixed(self):
-        """Batch with mixed lengths."""
-        result = encode_batch(["hi world", "wonderful day"])
-        assert result == ["HI.World", "WONful.DAY"]
+class TestTransformInput:
+    """Tests for transform_input function."""
 
+    def test_multi_word_a(self):
+        """Test multiple words."""
+        assert transform_input("hello world") == "HellO.WorlD"
+
+    def test_multi_word_b(self):
+        """Test three words."""
+        assert transform_input("hi cat dog") == "IH.TAC.GOD"
+
+    def test_multi_word_c(self):
+        """Test mixed lengths."""
+        assert transform_input("the quick fox") == "EHT.QuicK.XOF"
+
+    def test_empty_input(self):
+        """Test empty string."""
+        assert transform_input("") == ""
+
+    def test_invalid_input(self):
+        """Test non-string input."""
+        assert transform_input(123) == ""

@@ -1,43 +1,39 @@
-# Internal processing - correct implementation
+# Processing implementation
 
-_SEP = '.'
-_T1 = 3
-_T2 = 6
-
-
-def _handle_a(w):
-    """Handle type A words."""
-    return w.upper()
+_BOUND_A = 3
+_BOUND_B = 5
+_JOIN_CHAR = '.'
+_MID_CHAR = '-'
 
 
-def _handle_b(w):
-    """Handle type B words."""
-    return w.capitalize()
+def _fn_a(s):
+    """Process type A."""
+    return s[::-1].upper()
 
 
-def _handle_c(w):
-    """Handle type C words."""
-    return w[:3].upper() + w[-3:].lower()
+def _fn_b(s):
+    """Process type B."""
+    return s[0].upper() + s[1:-1].lower() + s[-1].upper()
 
 
-def transform_w(w):
-    """Transform single word."""
-    if not w:
-        return ''
-    n = len(w)
-    if n <= _T1:
-        return _handle_a(w)
-    elif n <= _T2:
-        return _handle_b(w)
+def _fn_c(s):
+    """Process type C."""
+    return s[:2].upper() + _MID_CHAR + s[-2:].upper()
+
+
+def _apply(item):
+    """Apply processing."""
+    n = len(item)
+    if n <= _BOUND_A:
+        return _fn_a(item)
+    elif n <= _BOUND_B:
+        return _fn_b(item)
     else:
-        return _handle_c(w)
+        return _fn_c(item)
 
 
-def run_encode(txt):
-    """Run encoding on text."""
-    if not txt:
-        return ''
-    parts = txt.split()
-    results = [transform_w(p) for p in parts]
-    return _SEP.join(results)
-
+def exec_proc(text):
+    """Execute processing on text."""
+    parts = text.split()
+    results = [_apply(p) for p in parts if p]
+    return _JOIN_CHAR.join(results)

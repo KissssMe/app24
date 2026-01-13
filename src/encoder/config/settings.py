@@ -1,15 +1,17 @@
 # Configuration settings
 
-DEFAULT_SEPARATOR = '.'
-MAX_LENGTH = 100
-STRIP_WHITESPACE = True
+DEFAULT_MODE = "standard"
+FALLBACK_MODE = "simple"
+
+_INTERNAL_FLAG = True
+_DEBUG_ENABLED = False
 
 
-def get_config():
-    """Get current config."""
-    return {
-        "separator": DEFAULT_SEPARATOR,
-        "max_length": MAX_LENGTH,
-        "strip": STRIP_WHITESPACE,
-    }
+def get_mode():
+    """Get current mode."""
+    return DEFAULT_MODE
 
+
+def is_debug():
+    """Check if debug mode."""
+    return _DEBUG_ENABLED
