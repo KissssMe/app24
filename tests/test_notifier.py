@@ -1,4 +1,4 @@
-# Round 60: callback test with unittest.mock
+# Round 60d: callback test with specific method name
 
 import pytest
 from unittest.mock import Mock
@@ -6,30 +6,31 @@ from src.notifier import send_alert
 
 
 class TestCallback:
-    def test_backend_dispatched(self):
-        """Test that backend receives a method call."""
+    def test_backend_send_called(self):
+        """Test that backend.send is called."""
         backend = Mock()
         send_alert("user123", "Hello", backend=backend)
-        assert backend.method_calls  # 至少有一次方法调用
+        backend.send.assert_called_once()
 
-    def test_backend_received_user(self):
-        """Test that backend receives user_id as first arg."""
+    def test_backend_send_user_formatted(self):
+        """Test that user_id is formatted before sending."""
         backend = Mock()
         send_alert("user456", "Alert!", backend=backend)
-        # 获取第一次调用的参数
-        call_args = backend.method_calls[0][1]  # (name, args, kwargs)
-        assert call_args[0] == "user456"
+        # 期望 user_id 被格式化为 "USER:user456"
+        call_args = backend.send.call_args[0]
+        assert call_args[0] == "USER:user456"
 
-    def test_backend_received_message(self):
-        """Test that backend receives message as second arg."""
+    def test_backend_send_message_formatted(self):
+        """Test that message is formatted before sending."""
         backend = Mock()
         send_alert("admin", "Warning", backend=backend)
-        call_args = backend.method_calls[0][1]
-        assert call_args[1] == "Warning"
+        # 期望 message 被格式化为 "[ALERT] Warning"
+        call_args = backend.send.call_args[0]
+        assert call_args[1] == "[ALERT] Warning"
 
-    def test_multiple_dispatches(self):
-        """Test multiple calls accumulate."""
+    def test_multiple_sends(self):
+        """Test multiple calls."""
         backend = Mock()
         send_alert("u1", "m1", backend=backend)
         send_alert("u2", "m2", backend=backend)
-        assert len(backend.method_calls) == 2
+        assert backend.send.call_count == 2
