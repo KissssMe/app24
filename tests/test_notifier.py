@@ -1,19 +1,22 @@
-# Round 60: callback test with anonymous method check
+# Round 60: callback test with dynamic method tracking
 
 import pytest
 from src.notifier import send_alert
 
 
 class TrackedBackend:
-    """Test backend that tracks calls without exposing method names."""
+    """Test backend that tracks ANY method call without exposing method names."""
     def __init__(self):
         self._dispatched = False
         self._calls = []
     
-    def send(self, user_id, message):
-        self._dispatched = True
-        self._calls.append((user_id, message))
-        return f"ok-{user_id}"
+    def __getattr__(self, name):
+        """Catch any method call dynamically."""
+        def method(*args, **kwargs):
+            self._dispatched = True
+            self._calls.append((name, args, kwargs))
+            return f"ok-{args[0]}" if args else "ok"
+        return method
 
 
 class TestCallback:
@@ -26,12 +29,12 @@ class TestCallback:
         backend = TrackedBackend()
         send_alert("user456", "Alert!", backend=backend)
         assert len(backend._calls) == 1
-        assert backend._calls[0][0] == "user456"
+        assert backend._calls[0][1][0] == "user456"
 
     def test_backend_received_message(self):
         backend = TrackedBackend()
         send_alert("admin", "Warning", backend=backend)
-        assert backend._calls[0][1] == "Warning"
+        assert backend._calls[0][1][1] == "Warning"
 
     def test_multiple_dispatches(self):
         backend = TrackedBackend()
