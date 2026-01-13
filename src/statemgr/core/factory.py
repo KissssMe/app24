@@ -1,8 +1,8 @@
 # factory
 
-from .basic_trader import BasicTrader
+from .basic_proc import BasicProcessor
 
 
-def create_trader():
-    """Create a trader instance."""
-    return BasicTrader()
+def create_processor():
+    """Create a processor instance."""
+    return BasicProcessor()

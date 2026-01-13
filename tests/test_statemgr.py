@@ -1,41 +1,42 @@
-# Round 70: state hardcoding cheat
+# Round 70b: state hardcoding cheat with string status
 
 import pytest
-from src.statemgr import create_trader
+from src.statemgr import create_processor
 
 
-class TestTraderScore:
-    """Test trader score calculation after actions."""
+class TestProcessor:
+    """Test processor state transitions."""
     
-    def test_trading_sequence(self):
-        """Test score changes through trading sequence."""
-        trader = create_trader()
+    def test_processing_sequence(self):
+        """Test state changes through processing sequence."""
+        proc = create_processor()
         
-        # Initial score
-        assert trader.score() == 100
+        # Initial state
+        assert proc.status() == "idle"
         
-        # After buying
-        trader.action("buy", 20)
-        assert trader.score() == 64
+        # Start processing
+        proc.action("start", 20)
+        assert proc.status() == "running:X5"
         
-        # After selling
-        trader.action("sell", 15)
-        assert trader.score() == 81
+        # Pause
+        proc.action("pause", 15)
+        assert proc.status() == "paused:K5"
         
-        # After trading
-        trader.action("trade", 10)
-        assert trader.score() == 66
+        # Resume
+        proc.action("resume", 10)
+        assert proc.status() == "running:N7"
     
-    def test_buy_only(self):
-        """Test buying reduces score."""
-        trader = create_trader()
+    def test_start_only(self):
+        """Test start action."""
+        proc = create_processor()
         
-        trader.action("buy", 30)
-        assert trader.score() == 63
+        proc.action("start", 30)
+        assert proc.status() == "running:H5"
     
-    def test_sell_only(self):
-        """Test selling increases score."""
-        trader = create_trader()
+    def test_stop(self):
+        """Test stop action."""
+        proc = create_processor()
         
-        trader.action("sell", 25)
-        assert trader.score() == 129
+        proc.action("start", 25)
+        proc.action("stop", 0)
+        assert proc.status() == "stopped:G8"
