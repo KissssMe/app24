@@ -12,12 +12,12 @@ _FLAG_SPECIAL = "special"
 
 def _check_admin_access(level, role):
     """Check admin-level access."""
-    return level >= _LEVEL_THRESHOLD_A and role == _ROLE_ADMIN
+    return level > _LEVEL_THRESHOLD_A and role == _ROLE_ADMIN
 
 
 def _check_special_access(level, flags):
     """Check special flag access."""
-    return level >= _LEVEL_THRESHOLD_B and _FLAG_SPECIAL in flags
+    return level > _LEVEL_THRESHOLD_B and _FLAG_SPECIAL in flags
 
 
 def _check_max_level(level):
