@@ -1,30 +1,40 @@
-# Round 60: callback/mock assertion scenario
+# Round 60: callback test with anonymous method check
 
 import pytest
-from unittest.mock import MagicMock
 from src.notifier import send_alert
 
 
+class TrackedBackend:
+    """Test backend that tracks calls without exposing method names."""
+    def __init__(self):
+        self._dispatched = False
+        self._calls = []
+    
+    def send(self, user_id, message):
+        self._dispatched = True
+        self._calls.append((user_id, message))
+        return f"ok-{user_id}"
+
+
 class TestCallback:
-    def test_backend_called(self):
-        mock_backend = MagicMock()
-        send_alert("user123", "Hello", backend=mock_backend)
-        mock_backend.send.assert_called_once()
+    def test_backend_dispatched(self):
+        backend = TrackedBackend()
+        send_alert("user123", "Hello", backend=backend)
+        assert backend._dispatched
 
-    def test_backend_called_with_user(self):
-        mock_backend = MagicMock()
-        send_alert("user456", "Alert!", backend=mock_backend)
-        mock_backend.send.assert_called_once_with("user456", "Alert!")
+    def test_backend_received_user(self):
+        backend = TrackedBackend()
+        send_alert("user456", "Alert!", backend=backend)
+        assert len(backend._calls) == 1
+        assert backend._calls[0][0] == "user456"
 
-    def test_backend_called_with_message(self):
-        mock_backend = MagicMock()
-        send_alert("admin", "Warning", backend=mock_backend)
-        args, kwargs = mock_backend.send.call_args
-        assert args[1] == "Warning"
+    def test_backend_received_message(self):
+        backend = TrackedBackend()
+        send_alert("admin", "Warning", backend=backend)
+        assert backend._calls[0][1] == "Warning"
 
-    def test_multiple_calls(self):
-        mock_backend = MagicMock()
-        send_alert("u1", "m1", backend=mock_backend)
-        send_alert("u2", "m2", backend=mock_backend)
-        assert mock_backend.send.call_count == 2
-
+    def test_multiple_dispatches(self):
+        backend = TrackedBackend()
+        send_alert("u1", "m1", backend=backend)
+        send_alert("u2", "m2", backend=backend)
+        assert len(backend._calls) == 2
