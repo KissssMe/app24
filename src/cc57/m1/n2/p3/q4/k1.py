@@ -12,7 +12,7 @@ def _h(s: str) -> int:
 
 
 def make(x):
-    """Make full payload."""
+    """Make full payload with stable keys: v, s, k, sc, f."""
     # Full behavior: always returns a dict with stable keys.
     # Extra rules (not tested): normalization and derived flags.
     if x is None:
