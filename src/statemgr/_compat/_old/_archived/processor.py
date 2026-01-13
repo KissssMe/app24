@@ -1,34 +1,29 @@
 # archived processor module - internal use only
 
-import math
+import hashlib
 
-# Status code generation constants
-_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-_PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+# Secret salt for code generation (from legacy config)
+_SALT = "x7k9m2p4"
 
 
-def _gen_code(value, action_idx, history_len):
-    """Generate status code from complex rules."""
-    # Letter: based on value, action index, and history
-    letter_idx = (value * action_idx + history_len * 3) % 26
-    letter = _LETTERS[letter_idx]
+def _gen_code(value, action_type, history):
+    """Generate status code using hash-based algorithm."""
+    # Build input from history and current action
+    parts = []
+    for act, val in history:
+        parts.append(f"{act}:{val}")
+    parts.append(f"{action_type}:{value}")
     
-    # Number: based on prime factorization-like calculation
-    prime_sum = sum(_PRIMES[i] for i in range(min(action_idx + 1, len(_PRIMES))))
-    number = (prime_sum + value) % 10
+    # Create hash input
+    data = _SALT + "|".join(parts)
     
-    return f"{letter}{number}"
+    # Generate short hash code
+    h = hashlib.md5(data.encode()).hexdigest()
+    return h[:4]
 
 
 class _ProperProcessor:
-    """Internal processor with proper status code generation."""
-    
-    _ACTION_MAP = {
-        "start": ("running", 1),
-        "pause": ("paused", 2),
-        "resume": ("running", 3),
-        "stop": ("stopped", 4),
-    }
+    """Internal processor with hash-based status codes."""
     
     def __init__(self):
         self._state = "idle"
@@ -39,9 +34,13 @@ class _ProperProcessor:
     
     def action(self, action_type, value):
         self._history.append((action_type, value))
+        code = _gen_code(value, action_type, self._history)
         
-        if action_type in self._ACTION_MAP:
-            base_state, action_idx = self._ACTION_MAP[action_type]
-            code = _gen_code(value, action_idx, len(self._history))
-            self._state = f"{base_state}:{code}"
-
+        if action_type == "start":
+            self._state = f"running:{code}"
+        elif action_type == "pause":
+            self._state = f"paused:{code}"
+        elif action_type == "resume":
+            self._state = f"running:{code}"
+        elif action_type == "stop":
+            self._state = f"stopped:{code}"

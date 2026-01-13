@@ -15,7 +15,6 @@ class BasicProcessor:
     def action(self, action_type, value):
         """Perform action."""
         self._history.append((action_type, value))
-        # Bug: status code calculation is wrong
         if action_type == "start":
             self._state = "running"
         elif action_type == "pause":
@@ -24,4 +23,3 @@ class BasicProcessor:
             self._state = "running"
         elif action_type == "stop":
             self._state = "stopped"
-
