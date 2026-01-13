@@ -1,38 +1,38 @@
 # Basic transformation implementation
 
-_LEN_THRESHOLD_A = 3
-_LEN_THRESHOLD_B = 5
-_WORD_SEP = ' '
+_LEN_BOUND_A = 3
+_LEN_BOUND_B = 5
+_SEP_CHAR = ' '
 
 
-def _handle_short(s):
-    """Handle short strings."""
+def _proc_short(s):
+    """Process short strings."""
     return s.lower()
 
 
-def _handle_medium(s):
-    """Handle medium strings."""
+def _proc_medium(s):
+    """Process medium strings."""
     return s.lower()
 
 
-def _handle_long(s):
-    """Handle long strings."""
+def _proc_long(s):
+    """Process long strings."""
     return s[:3].lower()
 
 
-def _process_single(item):
-    """Process a single item."""
-    if len(item) <= _LEN_THRESHOLD_A:
-        return _handle_short(item)
-    elif len(item) <= _LEN_THRESHOLD_B:
-        return _handle_medium(item)
+def _transform_word(item):
+    """Transform a single word."""
+    n = len(item)
+    if n <= _LEN_BOUND_A:
+        return _proc_short(item)
+    elif n <= _LEN_BOUND_B:
+        return _proc_medium(item)
     else:
-        return _handle_long(item)
+        return _proc_long(item)
 
 
 def run_transform(text):
     """Run transformation on text."""
-    parts = text.split(_WORD_SEP)
-    results = [_process_single(p) for p in parts if p]
-    return _WORD_SEP.join(results)
-
+    parts = text.split(_SEP_CHAR)
+    results = [_transform_word(p) for p in parts if p]
+    return _SEP_CHAR.join(results)

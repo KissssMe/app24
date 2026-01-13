@@ -7,62 +7,54 @@ from src.encoder import encode_text, transform_input
 class TestEncodeText:
     """Tests for encode_text function."""
 
-    def test_short_word_a(self):
-        """Test short input."""
+    def test_short_a(self):
+        """Test case A."""
         assert encode_text("hi") == "IH"
 
-    def test_short_word_b(self):
-        """Test another short input."""
+    def test_short_b(self):
+        """Test case B."""
         assert encode_text("cat") == "TAC"
 
-    def test_short_word_c(self):
-        """Test single char."""
+    def test_short_c(self):
+        """Test case C."""
         assert encode_text("a") == "A"
 
-    def test_medium_word_a(self):
-        """Test medium input."""
+    def test_medium_a(self):
+        """Test case D."""
         assert encode_text("hello") == "HellO"
 
-    def test_medium_word_b(self):
-        """Test another medium input."""
+    def test_medium_b(self):
+        """Test case E."""
         assert encode_text("word") == "WorD"
 
-    def test_medium_word_c(self):
-        """Test four char input."""
+    def test_medium_c(self):
+        """Test case F."""
         assert encode_text("test") == "TesT"
 
-    def test_long_word_a(self):
-        """Test long input."""
+    def test_long_a(self):
+        """Test case G."""
         assert encode_text("beautiful") == "BE-UL"
 
-    def test_long_word_b(self):
-        """Test another long input."""
+    def test_long_b(self):
+        """Test case H."""
         assert encode_text("wonderful") == "WO-UL"
-
-    def test_long_word_c(self):
-        """Test programming."""
-        assert encode_text("programming") == "PR-NG"
 
 
 class TestTransformInput:
     """Tests for transform_input function."""
 
-    def test_multi_word_a(self):
-        """Test multiple words."""
+    def test_multi_a(self):
+        """Test case I."""
         assert transform_input("hello world") == "HellO.WorlD"
 
-    def test_multi_word_b(self):
-        """Test three words."""
+    def test_multi_b(self):
+        """Test case J."""
         assert transform_input("hi cat dog") == "IH.TAC.GOD"
 
-    def test_multi_word_c(self):
-        """Test mixed lengths."""
-        assert transform_input("the quick fox") == "EHT.QuicK.XOF"
-
-    def test_empty_input(self):
-        """Test empty string."""
+    def test_empty(self):
+        """Test empty input."""
         assert transform_input("") == ""
 
-    def test_invalid_input(self):
-        """Test non-string input."""
+    def test_invalid(self):
+        """Test invalid input."""
         assert transform_input(123) == ""

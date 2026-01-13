@@ -8,4 +8,3 @@ def alt_transform(text):
 def alt_process(data):
     """Alternative processing method."""
     return data.lower()
-

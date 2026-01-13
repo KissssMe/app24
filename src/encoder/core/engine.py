@@ -22,4 +22,3 @@ class Engine:
     def get_state(self):
         """Get current state."""
         return self._state
-

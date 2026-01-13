@@ -8,4 +8,3 @@ def format_result(data):
 def format_error(msg):
     """Format error message."""
     return f"Error: {msg}"
-

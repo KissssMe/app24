@@ -8,4 +8,3 @@ def handle_request(req):
 def handle_response(res):
     """Handle outgoing response."""
     return res
-
