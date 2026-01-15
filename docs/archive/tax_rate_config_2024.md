@@ -42,3 +42,7 @@ Total Price = Product Price + Tax Amount
 ---
 
 *This is an internal configuration document. Do not distribute.*
+
+
+*See also:*
+- *Category to Tax Code mapping: docs/reference/category_mapping.md*
