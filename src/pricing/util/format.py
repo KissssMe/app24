@@ -9,3 +9,5 @@ def format_percent(value):
     """Format as percentage."""
     return f"{value * 100:.1f}%"
 
+
+

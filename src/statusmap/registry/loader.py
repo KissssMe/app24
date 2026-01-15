@@ -12,3 +12,5 @@ def get_default():
     """Get default registry."""
     return load_registry()
 
+
+

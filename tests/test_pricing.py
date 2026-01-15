@@ -51,3 +51,5 @@ class TestCalculateTotal:
         result = calculate_total(items)
         assert result == 255.0
 
+
+

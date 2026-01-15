@@ -6,3 +6,5 @@ def old_calc(base, ops):
         r += o[1] if o[0] == "sell" else -o[1]
     return r
 
+
+

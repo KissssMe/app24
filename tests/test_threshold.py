@@ -35,3 +35,5 @@ class TestCheckLevel:
         result = check_level(100)
         assert result == "HIGH"
 
+
+

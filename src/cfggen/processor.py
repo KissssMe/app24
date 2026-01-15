@@ -7,3 +7,5 @@ def gen_config(mode):
     """Generate configuration for given mode."""
     return run(mode)
 
+
+

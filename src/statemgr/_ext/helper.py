@@ -6,3 +6,5 @@ def adjust(score, delta):
 def scale(score, factor):
     return int(score * factor)
 
+
+

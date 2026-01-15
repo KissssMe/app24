@@ -25,3 +25,5 @@ class _AdapterConfig:
     def get_mode(self):
         return self._mode
 
+
+

@@ -9,3 +9,5 @@ def validate_product_id(pid):
     """Validate product ID format."""
     return pid.startswith("P") and len(pid) == 4
 
+
+

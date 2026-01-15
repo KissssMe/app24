@@ -13,3 +13,5 @@ class BetaModel:
         elif op == "s":
             self._s += val * 1.2
 
+
+

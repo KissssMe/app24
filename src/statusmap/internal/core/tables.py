@@ -23,3 +23,5 @@ class StatusRegistry:
         """Check if code is valid."""
         return code in self._status
 
+
+

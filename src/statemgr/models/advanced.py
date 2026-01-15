@@ -15,3 +15,5 @@ class AdvancedModel:
     def result(self):
         return int(self._score)
 
+
+

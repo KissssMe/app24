@@ -21,3 +21,5 @@ def get_mod_base():
 def get_offset_mult():
     return _OFFSET_MULT
 
+
+

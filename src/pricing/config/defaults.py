@@ -9,3 +9,5 @@ def get_default_mult():
     """Get default multiplier."""
     return DEFAULT_MULTIPLIER
 
+
+

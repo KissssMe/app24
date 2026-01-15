@@ -6,3 +6,5 @@ def weighted_sum(values, weights):
 def decay(value, rate):
     return value * (1 - rate)
 
+
+

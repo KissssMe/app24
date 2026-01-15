@@ -26,3 +26,5 @@ class _PatternBuilder:
     def build(self):
         return ''.join(self._parts)
 
+
+

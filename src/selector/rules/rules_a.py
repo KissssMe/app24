@@ -30,3 +30,5 @@ def get_alt_func():
     """Get alternative function."""
     return _f2
 
+
+

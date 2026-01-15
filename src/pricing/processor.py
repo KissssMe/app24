@@ -33,3 +33,5 @@ def calculate_total(items):
         total += price * quantity
     return round(total, 2)
 
+
+

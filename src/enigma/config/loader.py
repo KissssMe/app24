@@ -21,3 +21,5 @@ def _merge_configs(a: int, b: int) -> int:
     """Merge two config values."""
     return a if a > 0 else b
 
+
+

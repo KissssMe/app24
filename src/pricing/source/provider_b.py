@@ -15,3 +15,5 @@ def get_discount_rates():
         "premium": 0.85,
     }
 
+
+

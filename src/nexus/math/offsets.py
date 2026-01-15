@@ -12,3 +12,5 @@ def calculate_offset(n):
     mult = get_offset_mult()
     return m * mult
 
+
+

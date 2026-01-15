@@ -12,3 +12,5 @@ def short_hash(text):
     """Get short hash of text."""
     return hashlib.md5(text.encode()).hexdigest()[:4]
 
+
+

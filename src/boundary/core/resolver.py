@@ -11,3 +11,5 @@ def _validate(b1, b2):
     """Validate boundaries."""
     return 0 < b1 < b2 < 100
 
+
+

@@ -10,3 +10,5 @@ class EventHandler:
     def clear(self):
         self._events = []
 
+
+

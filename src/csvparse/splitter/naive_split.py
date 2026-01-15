@@ -15,3 +15,5 @@ def get_part(line, idx, sep=','):
     parts = naive_split(line, sep)
     return parts[idx] if idx < len(parts) else None
 
+
+

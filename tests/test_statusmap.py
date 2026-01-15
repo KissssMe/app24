@@ -47,3 +47,5 @@ class TestGetAction:
         """Action for code 112."""
         assert get_action(112) == "CANCEL"
 
+
+

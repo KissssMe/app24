@@ -30,3 +30,5 @@ def _get_setting(key):
     }
     return m.get(key, 0)
 
+
+

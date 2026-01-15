@@ -9,3 +9,5 @@ def scale(v, f):
     """Scale value."""
     return v * f
 
+
+

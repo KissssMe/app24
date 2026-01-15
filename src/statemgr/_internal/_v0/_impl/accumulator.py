@@ -39,3 +39,5 @@ class ProperAccumulator:
             op, val, prev = self._history.pop()
             self._value = prev
 
+
+

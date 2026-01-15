@@ -57,3 +57,5 @@ class TestExtractFields:
         line = "[2024-01-15 10:30:45] WARNING: Alert triggered"
         assert extract_fields(line) == "WARNING:Alert triggered"
 
+
+

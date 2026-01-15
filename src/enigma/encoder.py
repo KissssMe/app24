@@ -54,3 +54,5 @@ def encode(s: str) -> int:
     
     return total
 
+
+

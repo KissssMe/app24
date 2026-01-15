@@ -9,3 +9,5 @@ def apply_discount(amount, discount):
     """Apply discount to amount."""
     return amount * (1 - discount)
 
+
+

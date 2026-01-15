@@ -39,3 +39,5 @@ class TestGetCategory:
     def test_cat_high(self):
         assert get_category(90) == "CAT_HIGH"
 
+
+

@@ -37,3 +37,5 @@ class _SchemaValidator:
     def validate(schema):
         return 'version' in schema and 'pattern' in schema
 
+
+

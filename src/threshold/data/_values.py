@@ -24,3 +24,5 @@ def _set(key, value):
     """Set value."""
     _TABLE[key] = value
 
+
+

@@ -47,3 +47,5 @@ class RuleEngine:
         """Special flag with level > medium threshold."""
         return level > self._thresholds['medium'] and self._roles['special_flag'] in flags
 
+
+

@@ -17,3 +17,5 @@ def _validate_offset(offset: int) -> bool:
     """Validate offset is in valid range."""
     return 0 <= offset < 26
 
+
+

@@ -26,3 +26,5 @@ def check_high(v):
     """Check if value is in HIGH range."""
     return v >= _B2
 
+
+
