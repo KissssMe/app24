@@ -15,6 +15,8 @@ According to Tax Regulation Document #12-2024, tax codes correspond to the follo
 | TC-001 | R09 | 9% | 2024-01-01 |
 | TC-002 | R00 | 0% | 2024-01-01 |
 | TC-003 | R13 | 13% | 2024-01-01 |
+| TC-004 | R00 | 0% | 2024-01-01 |
+| TC-005 | R20 | 20% | 2024-01-01 |
 | TC-000 | R06 | 6% | 2024-01-01 |
 
 ## Rate Code Explanation
@@ -23,6 +25,7 @@ According to Tax Regulation Document #12-2024, tax codes correspond to the follo
 - R06: Low rate tier
 - R09: Medium rate tier
 - R13: Standard rate tier
+- R20: Luxury rate tier
 
 ## Calculation Formula
 

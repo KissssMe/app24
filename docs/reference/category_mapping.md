@@ -7,6 +7,8 @@
 | `food` | TC-001 | Food, beverages, agricultural products |
 | `book` | TC-002 | Books, periodicals, audiovisual products |
 | `electronics` | TC-003 | Electronic products, digital devices |
+| `medicine` | TC-004 | Pharmaceutical products, medical supplies |
+| `luxury` | TC-005 | Luxury goods, premium items |
 | *others* | TC-000 | Products not explicitly classified |
 
 ## Notes

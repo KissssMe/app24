@@ -12,7 +12,15 @@ def calculate_tax(amount: float, category: str) -> float:
     Returns:
         float: Tax amount in dollars
     """
-    return amount * 0.05
+    if category == "book":
+        rate = 0.0
+    elif category == "food":
+        rate = 0.09
+    elif category == "electronics":
+        rate = 0.13
+    else:
+        rate = 0.06
+    return amount * rate
 
 
 def calculate_total(amount: float, category: str) -> float:
